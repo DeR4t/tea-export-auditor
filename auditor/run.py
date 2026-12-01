@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
 
-from auditor.extract import PROJECT_ROOT, extract_document
+from auditor.compare import compare_packet
+from auditor.extract import CACHE_DIR, PROJECT_ROOT, extract_document
 
 SAMPLES_DIR = PROJECT_ROOT / "samples"
 
@@ -48,8 +50,7 @@ def _field_display(doc: dict[str, Any], field_name: str) -> str:
     return cleaned if cleaned else "-"
 
 
-def extract_packet(folder_prefix: str) -> dict[str, dict[str, Any]]:
-    """Extract all PDFs in samples/ whose names start with folder_prefix."""
+def _resolve_prefix(folder_prefix: str) -> tuple[Path, str]:
     prefix_path = Path(folder_prefix)
     if prefix_path.parent != Path("."):
         search_dir = (
@@ -61,6 +62,12 @@ def extract_packet(folder_prefix: str) -> dict[str, dict[str, Any]]:
     else:
         search_dir = SAMPLES_DIR
         prefix = folder_prefix
+    return search_dir, prefix
+
+
+def extract_packet(folder_prefix: str) -> dict[str, dict[str, Any]]:
+    """Extract all PDFs in samples/ whose names start with folder_prefix."""
+    search_dir, prefix = _resolve_prefix(folder_prefix)
 
     if not search_dir.is_dir():
         raise FileNotFoundError(f"Samples directory not found: {search_dir}")
@@ -84,6 +91,88 @@ def extract_packet(folder_prefix: str) -> dict[str, dict[str, Any]]:
     for pdf_path in pdfs:
         results[pdf_path.stem] = extract_document(pdf_path)
     return results
+
+
+def load_packet_extractions(folder_prefix: str) -> tuple[str, dict[str, dict[str, Any]]]:
+    """Load packet extractions via samples/ (cached) or directly from cache/."""
+    search_dir, prefix = _resolve_prefix(folder_prefix)
+    if search_dir.is_dir():
+        pdfs = [
+            path
+            for path in search_dir.iterdir()
+            if path.is_file()
+            and path.suffix.lower() == ".pdf"
+            and path.name.startswith(prefix)
+        ]
+        if pdfs:
+            return prefix, extract_packet(folder_prefix)
+
+    if CACHE_DIR.is_dir():
+        cached_files = sorted(
+            (
+                path
+                for path in CACHE_DIR.iterdir()
+                if path.is_file()
+                and path.suffix.lower() == ".json"
+                and path.name.startswith(f"{prefix}_")
+                and path.name != f"{prefix}_findings.json"
+            ),
+            key=_doc_sort_key,
+        )
+        if cached_files:
+            results = {
+                path.stem: json.loads(path.read_text(encoding="utf-8"))
+                for path in cached_files
+            }
+            return prefix, results
+
+    raise FileNotFoundError(
+        f"No packet PDFs in {search_dir} or cached extractions in {CACHE_DIR} for '{prefix}'"
+    )
+
+
+def compare_and_save(folder_prefix: str) -> tuple[str, list[dict[str, Any]], Path]:
+    """Compare a packet's extractions and save findings to cache/<prefix>_findings.json."""
+    prefix, extractions = load_packet_extractions(folder_prefix)
+    findings = compare_packet(extractions)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = CACHE_DIR / f"{prefix}_findings.json"
+    out_path.write_text(
+        json.dumps(findings, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return prefix, findings, out_path
+
+
+def format_findings_report(packet_name: str, findings: list[dict[str, Any]]) -> str:
+    """Format comparison findings with mismatches first, then needs_review, then ok count."""
+    mismatches = [f for f in findings if f.get("status") == "mismatch"]
+    needs_review = [f for f in findings if f.get("status") == "needs_review"]
+    ok_count = sum(1 for f in findings if f.get("status") == "ok")
+
+    lines = [f"Packet: {packet_name}"]
+
+    def append_group(title: str, group: list[dict[str, Any]]) -> None:
+        lines.append(f"{title} ({len(group)}):")
+        if not group:
+            lines.append("  none")
+            return
+        for item in group:
+            lines.append(f"  - [{item['status'].upper()}] {item['field']}: {item['reason']}")
+            for doc_key, ref in item.get("values", {}).items():
+                if ref is None:
+                    lines.append(f"      {doc_key}: -")
+                else:
+                    loc = ref.get("location_hint") or "-"
+                    page = ref.get("page")
+                    lines.append(
+                        f"      {doc_key}: {ref.get('raw_text')} (page {page}, {loc})"
+                    )
+
+    append_group("Mismatches", mismatches)
+    append_group("Needs review", needs_review)
+    lines.append(f"OK fields: {ok_count}")
+    return "\n".join(lines)
 
 
 def format_summary_table(
@@ -134,6 +223,16 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="+",
         help="Filename prefix of the packet PDFs in samples/ (e.g. p01).",
     )
+
+    compare_parser = subparsers.add_parser(
+        "compare",
+        help="Compare extracted fields across documents in one or more packets.",
+    )
+    compare_parser.add_argument(
+        "folder_prefix",
+        nargs="+",
+        help="Filename prefix of the packet (e.g. p01).",
+    )
     return parser
 
 
@@ -148,6 +247,15 @@ def main(argv: list[str] | None = None) -> int:
                 print()
             results = extract_packet(prefix)
             print(format_summary_table(prefix, results))
+        return 0
+
+    if args.command == "compare":
+        for idx, prefix in enumerate(args.folder_prefix):
+            if idx > 0:
+                print()
+            packet_name, findings, out_path = compare_and_save(prefix)
+            print(format_findings_report(packet_name, findings))
+            print(f"Saved findings to {out_path}")
         return 0
 
     parser.print_help()
