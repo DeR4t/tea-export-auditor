@@ -1,0 +1,1064 @@
+{
+  "type": "OBJECT",
+  "description": "Fields extracted from ONE export shipping document, copied exactly as printed.",
+  "properties": {
+    "doc_type": {
+      "type": "STRING",
+      "enum": [
+        "commercial_invoice",
+        "packing_list",
+        "bill_of_lading",
+        "other"
+      ],
+      "description": "Which kind of document this is."
+    },
+    "document_number": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "document_date": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "exporter_name": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "buyer_name": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "consignee_name": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "consignee_address": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "notify_party": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "incoterm": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "port_of_loading": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "port_of_discharge": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "vessel_and_voyage": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "total_quantity": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "total_packages": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "total_net_weight": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "total_gross_weight": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "total_value": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+      "properties": {
+        "raw_text": {
+          "type": "STRING",
+          "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+        },
+        "page": {
+          "type": "INTEGER",
+          "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+        },
+        "location_hint": {
+          "type": "STRING",
+          "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+        },
+        "basis": {
+          "type": "STRING",
+          "nullable": true,
+          "enum": [
+            "net",
+            "gross",
+            "unspecified"
+          ],
+          "description": "Only for weights: whether the document labels this weight as net or gross."
+        },
+        "confidence": {
+          "type": "NUMBER",
+          "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+        },
+        "legible": {
+          "type": "BOOLEAN",
+          "description": "False if you could not read the value reliably."
+        }
+      },
+      "required": [
+        "raw_text",
+        "page",
+        "confidence",
+        "legible"
+      ]
+    },
+    "referenced_certificates": {
+      "type": "ARRAY",
+      "description": "Any certificate, permit or licence the document mentions, e.g. certificate of origin, quality certificate, export permit number.",
+      "items": {
+        "type": "OBJECT",
+        "nullable": true,
+        "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+        "properties": {
+          "raw_text": {
+            "type": "STRING",
+            "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+          },
+          "page": {
+            "type": "INTEGER",
+            "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+          },
+          "location_hint": {
+            "type": "STRING",
+            "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+          },
+          "basis": {
+            "type": "STRING",
+            "nullable": true,
+            "enum": [
+              "net",
+              "gross",
+              "unspecified"
+            ],
+            "description": "Only for weights: whether the document labels this weight as net or gross."
+          },
+          "confidence": {
+            "type": "NUMBER",
+            "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+          },
+          "legible": {
+            "type": "BOOLEAN",
+            "description": "False if you could not read the value reliably."
+          }
+        },
+        "required": [
+          "raw_text",
+          "page",
+          "confidence",
+          "legible"
+        ]
+      }
+    },
+    "line_items": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "description": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "quantity": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "unit": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "net_weight": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "gross_weight": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "unit_price": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          },
+          "line_total": {
+            "type": "OBJECT",
+            "nullable": true,
+            "description": "One extracted value. Use null for the whole object if the document does not contain this field.",
+            "properties": {
+              "raw_text": {
+                "type": "STRING",
+                "description": "The value exactly as printed, including units and punctuation, e.g. '1,250.50 kg'. Never convert or calculate."
+              },
+              "page": {
+                "type": "INTEGER",
+                "description": "1-based page number where the value appears. For spreadsheets use the sheet's order instead."
+              },
+              "location_hint": {
+                "type": "STRING",
+                "description": "Where on the page: a table row label, a section heading, or a spreadsheet cell reference such as 'Sheet1!C12'."
+              },
+              "basis": {
+                "type": "STRING",
+                "nullable": true,
+                "enum": [
+                  "net",
+                  "gross",
+                  "unspecified"
+                ],
+                "description": "Only for weights: whether the document labels this weight as net or gross."
+              },
+              "confidence": {
+                "type": "NUMBER",
+                "description": "0.0 to 1.0. Use below 0.6 if the text is blurry, cut off, handwritten or ambiguous."
+              },
+              "legible": {
+                "type": "BOOLEAN",
+                "description": "False if you could not read the value reliably."
+              }
+            },
+            "required": [
+              "raw_text",
+              "page",
+              "confidence",
+              "legible"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "doc_type",
+    "line_items"
+  ]
+}
