@@ -19,6 +19,7 @@ ACTIONS = {
     "low_confidence": "Check the extracted value against the original document at the page shown.",
     "mismatch": "Compare the values across the listed documents and correct the wrong one before submitting.",
     "needs_review": "Decide whether the values refer to the same thing; the reason explains what was unclear.",
+    "poor_scan_quality": "Look at the original scan yourself; values read from it may be wrong even if nothing was flagged.",
     "certificate_not_referenced": "Confirm the certificate exists and is attached separately; add its number to the documents if needed.",
 }
 
@@ -62,12 +63,17 @@ def build_review_queue(
     findings: list[dict[str, Any]],
     checklist_findings: list[dict[str, Any]],
     existing: list[dict[str, Any]] | None = None,
+    quality: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Build the queue; keep earlier reviewer decisions for items that still apply."""
     items: dict[str, dict[str, Any]] = {}
 
     def add(item: dict[str, Any]) -> None:
         items.setdefault(item["id"], item)
+
+    for doc_key, q in (quality or {}).items():
+        if q.get("status") == "poor_scan":
+            add(_make_item("poor_scan_quality", doc_key, "(whole document)", {}, detail=q.get("detail", "")))
 
     for doc_key, doc in extractions.items():
         for path, fld in _walk_fields(doc, ""):

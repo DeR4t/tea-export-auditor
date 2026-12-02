@@ -10,6 +10,7 @@ from typing import Any
 
 from auditor.checklist import check_checklist, format_checklist_report, load_checklist
 from auditor.compare import compare_packet
+from auditor.quality import annotate_findings, assess_pdf, poor_documents
 from auditor.extract import CACHE_DIR, PROJECT_ROOT, extract_document
 from auditor.review import (
     DECISIONS,
@@ -165,13 +166,36 @@ def checklist_and_save(folder_prefix: str) -> tuple[str, list[dict[str, Any]], P
     return prefix, findings, out_path
 
 
+def assess_packet_quality(folder_prefix: str) -> dict[str, dict[str, Any]]:
+    """Check each source PDF of a packet for blurry scans. Empty if only cached extractions exist."""
+    search_dir, prefix = _resolve_prefix(folder_prefix)
+    if not search_dir.is_dir():
+        return {}
+    return {
+        path.stem: assess_pdf(path)
+        for path in sorted(search_dir.iterdir(), key=_doc_sort_key)
+        if path.is_file() and path.suffix.lower() == ".pdf" and path.name.startswith(prefix)
+    }
+
+
+def format_quality_report(quality: dict[str, dict[str, Any]]) -> str:
+    flagged = {k: q for k, q in quality.items() if q["status"] in ("poor_scan", "unchecked")}
+    if not flagged:
+        return ""
+    lines = ["Scan quality:"]
+    for key, q in flagged.items():
+        lines.append(f"  - [{q['status'].upper()}] {key}: {q['detail']}")
+    return "\n".join(lines)
+
+
 def audit_packet(folder_prefix: str) -> str:
     """Run compare, checklist and the review queue together and return one report."""
     prefix, extractions = load_packet_extractions(folder_prefix)
-    findings = compare_packet(extractions)
+    quality = assess_packet_quality(folder_prefix)
+    findings = annotate_findings(compare_packet(extractions), quality)
     checklist = load_checklist()
     checklist_findings = check_checklist(extractions, checklist)
-    queue = build_review_queue(extractions, findings, checklist_findings, load_review(prefix))
+    queue = build_review_queue(extractions, findings, checklist_findings, load_review(prefix), quality)
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     (CACHE_DIR / f"{prefix}_findings.json").write_text(
@@ -180,9 +204,15 @@ def audit_packet(folder_prefix: str) -> str:
     (CACHE_DIR / f"{prefix}_checklist.json").write_text(
         json.dumps(checklist_findings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    (CACHE_DIR / f"{prefix}_quality.json").write_text(
+        json.dumps(quality, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     save_review(prefix, queue)
 
-    return "\n\n".join([
+    sections = [format_quality_report(quality)] if poor_documents(quality) or any(
+        q["status"] == "unchecked" for q in quality.values()
+    ) else []
+    return "\n\n".join(sections + [
         format_findings_report(prefix, findings),
         format_checklist_report(prefix, checklist_findings, checklist),
         format_review_queue(prefix, queue, pending_only=True),
