@@ -1,0 +1,260 @@
+{
+  "doc_type": "commercial_invoice",
+  "document_number": {
+    "raw_text": "LLE/2026/0142",
+    "page": 1,
+    "location_hint": "Invoice No.",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "document_date": {
+    "raw_text": "20 November 2026",
+    "page": 1,
+    "location_hint": "Invoice Date",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "exporter_name": {
+    "raw_text": "Lanka Leaf Exports (Pvt) Ltd",
+    "page": 1,
+    "location_hint": "Exporter",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "buyer_name": null,
+  "consignee_name": {
+    "raw_text": "Thames Tea Traders Ltd",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "consignee_address": {
+    "raw_text": "12 Wharf Lane, London E14 9XX\nUnited Kingdom",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "notify_party": {
+    "raw_text": "Same as consignee",
+    "page": 1,
+    "location_hint": "Notify Party",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "incoterm": {
+    "raw_text": "FOB Colombo",
+    "page": 1,
+    "location_hint": "Incoterm",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "port_of_loading": {
+    "raw_text": "Colombo, Sri Lanka",
+    "page": 1,
+    "location_hint": "Port of Loading",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "port_of_discharge": {
+    "raw_text": "Felixstowe, United Kingdom",
+    "page": 1,
+    "location_hint": "Port of Discharge",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "vessel_and_voyage": {
+    "raw_text": "MV Ocean Star / 026E",
+    "page": 1,
+    "location_hint": "Vessel / Voyage",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_quantity": {
+    "raw_text": "18,000",
+    "page": 1,
+    "location_hint": "TOTAL",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_packages": {
+    "raw_text": "750 cartons",
+    "page": 1,
+    "location_hint": "Total packages",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_net_weight": {
+    "raw_text": "1,800.00",
+    "page": 1,
+    "location_hint": "TOTAL",
+    "basis": "net",
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_gross_weight": {
+    "raw_text": "2,175.00",
+    "page": 1,
+    "location_hint": "TOTAL",
+    "basis": "gross",
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_value": {
+    "raw_text": "USD 33,000.00",
+    "page": 1,
+    "location_hint": "Total value",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "referenced_certificates": [
+    {
+      "raw_text": "Certificate of Origin No. CO-2026-55120",
+      "page": 1,
+      "location_hint": "Documents referenced",
+      "basis": null,
+      "confidence": 1.0,
+      "legible": true
+    },
+    {
+      "raw_text": "Tea Board Export Permit No. TB/EX/2026/3391",
+      "page": 1,
+      "location_hint": "Documents referenced",
+      "basis": null,
+      "confidence": 1.0,
+      "legible": true
+    }
+  ],
+  "line_items": [
+    {
+      "description": {
+        "raw_text": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "quantity": {
+        "raw_text": "12,000",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit": {
+        "raw_text": "packs",
+        "page": 1,
+        "location_hint": "Qty (packs)",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "net_weight": {
+        "raw_text": "1,200.00",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": "net",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "gross_weight": {
+        "raw_text": "1,450.00",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": "gross",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit_price": {
+        "raw_text": "1.80",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "line_total": {
+        "raw_text": "21,600.00",
+        "page": 1,
+        "location_hint": "Row 1",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      }
+    },
+    {
+      "description": {
+        "raw_text": "Ceylon Black Tea, plain, 100 g retail packs (second lot, BOP grade)",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "quantity": {
+        "raw_text": "6,000",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit": {
+        "raw_text": "packs",
+        "page": 1,
+        "location_hint": "Qty (packs)",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "net_weight": {
+        "raw_text": "600.00",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": "net",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "gross_weight": {
+        "raw_text": "725.00",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": "gross",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit_price": {
+        "raw_text": "1.90",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "line_total": {
+        "raw_text": "11,400.00",
+        "page": 1,
+        "location_hint": "Row 2",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      }
+    }
+  ]
+}

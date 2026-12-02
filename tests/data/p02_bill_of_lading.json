@@ -1,0 +1,150 @@
+{
+  "doc_type": "bill_of_lading",
+  "document_number": {
+    "raw_text": "OSL-CMB-260412",
+    "page": 1,
+    "location_hint": "B/L No.",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "document_date": {
+    "raw_text": "22 November 2026",
+    "page": 1,
+    "location_hint": "Date of issue",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "exporter_name": {
+    "raw_text": "Lanka Leaf Exports (Pvt) Ltd",
+    "page": 1,
+    "location_hint": "Shipper",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "buyer_name": null,
+  "consignee_name": {
+    "raw_text": "Thames Tea Traders Limited",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "consignee_address": {
+    "raw_text": "12 Wharf Lane, London E14 9XX\nUnited Kingdom",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "notify_party": {
+    "raw_text": "Same as consignee",
+    "page": 1,
+    "location_hint": "Notify Party",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "incoterm": {
+    "raw_text": "FOB Colombo",
+    "page": 1,
+    "location_hint": "Incoterm per sale contract",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "port_of_loading": {
+    "raw_text": "Colombo, Sri Lanka",
+    "page": 1,
+    "location_hint": "Port of Loading",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "port_of_discharge": {
+    "raw_text": "Southampton, United Kingdom",
+    "page": 1,
+    "location_hint": "Port of Discharge",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "vessel_and_voyage": {
+    "raw_text": "MV Ocean Star / 026E",
+    "page": 1,
+    "location_hint": "Vessel / Voyage",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_quantity": {
+    "raw_text": "18,000",
+    "page": 1,
+    "location_hint": "Number and kind of packages; description of goods",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_packages": {
+    "raw_text": "750",
+    "page": 1,
+    "location_hint": "Number and kind of packages; description of goods",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_net_weight": null,
+  "total_gross_weight": {
+    "raw_text": "1,800.00 kg",
+    "page": 1,
+    "location_hint": "Gross weight",
+    "basis": "gross",
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_value": null,
+  "referenced_certificates": [],
+  "line_items": [
+    {
+      "description": {
+        "raw_text": "750 cartons containing 18,000 retail packs of Ceylon Black Tea,\nplain, 100 g packs\nSHIPPER'S LOAD, STOW AND COUNT",
+        "page": 1,
+        "location_hint": "Number and kind of packages; description of goods",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "quantity": {
+        "raw_text": "18,000",
+        "page": 1,
+        "location_hint": "Number and kind of packages; description of goods",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit": {
+        "raw_text": "packs",
+        "page": 1,
+        "location_hint": "Number and kind of packages; description of goods",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "net_weight": null,
+      "gross_weight": {
+        "raw_text": "1,800.00 kg",
+        "page": 1,
+        "location_hint": "Gross weight",
+        "basis": "gross",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit_price": null,
+      "line_total": null
+    }
+  ]
+}
