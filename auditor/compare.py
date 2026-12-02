@@ -178,6 +178,11 @@ def _make_finding(
     }
 
 
+def _digit_signature(text: str) -> tuple[str, ...]:
+    """Digit groups in a value, e.g. voyage numbers. Different digits are never 'wording'."""
+    return tuple(re.findall(r"\d+", text))
+
+
 def _check_name_field(
     field: str,
     docs_by_key: dict[str, dict[str, Any]],
@@ -227,6 +232,13 @@ def _check_name_field(
         for j in range(i + 1, len(unique_norms))
     )
     summary = "; ".join(f"{k}: '{values[k]['raw_text']}'" for k in present_keys)
+    if len({_digit_signature(n) for n in unique_norms}) > 1:
+        return _make_finding(
+            field,
+            "mismatch",
+            values,
+            f"{field} differs in its numbers, not just wording ({summary}).",
+        )
     if min_ratio > 0.85:
         return _make_finding(
             field,

@@ -1,0 +1,17 @@
+{
+  "id": "p03",
+  "style": "compact",
+  "notes": "Clean packet, different buyer, port and label style. No flags expected.",
+  "shipment": {
+    "consignee_name": "Mersey Tea Importers Ltd",
+    "consignee_address": "8 Dockside Way, Liverpool L3 4AB, United Kingdom",
+    "pod": "Liverpool, United Kingdom",
+    "vessel": "MV Indian Dawn", "voyage": "108W",
+    "invoice_no": "LLE/2026/0155", "pl_no": "PL/2026/0155", "bl_no": "OSL-CMB-260431",
+    "buyer_ref": "PO-GB-8120", "date": "24 November 2026", "bl_date": "26 November 2026",
+    "container": "1 x 20' GP, TCLU5528814", "seal": "LK559102",
+    "lots": [
+      {"desc": "Ceylon Black Tea, plain, 100 g retail packs, BOP", "packs": 9600, "per_carton": 48, "net": 960.0, "gross": 1180.0, "price": 1.75}
+    ]
+  }
+}
