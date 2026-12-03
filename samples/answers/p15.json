@@ -1,0 +1,67 @@
+{
+  "packet": "p15",
+  "style": "classic",
+  "expected_flags": [
+    {
+      "field": "total_quantity",
+      "status": "mismatch",
+      "document": "packing_list",
+      "note": "packing list shows 17,600 packs, invoice shows 18,000"
+    },
+    {
+      "field": "port_of_discharge",
+      "status": "mismatch",
+      "document": "bill_of_lading",
+      "note": "B/L discharge port differs from Southampton"
+    },
+    {
+      "field": "total_net_weight",
+      "status": "mismatch",
+      "document": "invoice",
+      "note": "invoice net weight 1,750.00 vs packing list 1,800.00"
+    }
+  ],
+  "harmless_variants": [
+    "consignee_name"
+  ],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0155",
+      "document_date": "4 December 2026",
+      "consignee_name": "Solent Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Southampton, United Kingdom",
+      "vessel_and_voyage": "MV Sinhagiri / 052E",
+      "total_quantity": "18,000",
+      "total_packages": "750",
+      "total_net_weight": "1,750.00",
+      "total_gross_weight": "2,178.00",
+      "total_value": "34,500.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0155",
+      "document_date": "4 December 2026",
+      "consignee_name": "Solent Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Southampton, United Kingdom",
+      "vessel_and_voyage": "MV Sinhagiri / 052E",
+      "total_quantity": "17,600",
+      "total_packages": "750",
+      "total_net_weight": "1,800.00",
+      "total_gross_weight": "2,178.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260415",
+      "document_date": "6 December 2026",
+      "consignee_name": "Solent Tea Merchants Limited",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Sinhagiri / 052E",
+      "total_quantity": "18,000",
+      "total_packages": "750",
+      "total_gross_weight": "2,178.00"
+    }
+  },
+  "notes": "Three real errors and one harmless wording variant (Ltd vs Limited)."
+}

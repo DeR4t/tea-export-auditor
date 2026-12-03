@@ -1,0 +1,46 @@
+{
+  "packet": "p03",
+  "style": "compact",
+  "expected_flags": [],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0155",
+      "document_date": "24 November 2026",
+      "consignee_name": "Mersey Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Indian Dawn / 108W",
+      "total_quantity": "9,600",
+      "total_packages": "200",
+      "total_net_weight": "960.00",
+      "total_gross_weight": "1,180.00",
+      "total_value": "16,800.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0155",
+      "document_date": "24 November 2026",
+      "consignee_name": "Mersey Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Indian Dawn / 108W",
+      "total_quantity": "9,600",
+      "total_packages": "200",
+      "total_net_weight": "960.00",
+      "total_gross_weight": "1,180.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260431",
+      "document_date": "26 November 2026",
+      "consignee_name": "Mersey Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Indian Dawn / 108W",
+      "total_quantity": "9,600",
+      "total_packages": "200",
+      "total_gross_weight": "1,180.00"
+    }
+  },
+  "notes": "Clean packet, different buyer, port and label style. No flags expected."
+}

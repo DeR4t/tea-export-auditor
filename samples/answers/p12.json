@@ -1,0 +1,53 @@
+{
+  "packet": "p12",
+  "style": "compact",
+  "expected_flags": [
+    {
+      "field": "consignee_name",
+      "status": "mismatch",
+      "document": "packing_list",
+      "note": "packing list consignee is a different company"
+    }
+  ],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0152",
+      "document_date": "1 December 2026",
+      "consignee_name": "Dales Blend Wholesale Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Tilbury, United Kingdom",
+      "vessel_and_voyage": "MV Palk Strait / 066W",
+      "total_quantity": "13,800",
+      "total_packages": "650",
+      "total_net_weight": "1,380.00",
+      "total_gross_weight": "1,670.00",
+      "total_value": "31,020.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0152",
+      "document_date": "1 December 2026",
+      "consignee_name": "Brookside Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Tilbury, United Kingdom",
+      "vessel_and_voyage": "MV Palk Strait / 066W",
+      "total_quantity": "13,800",
+      "total_packages": "650",
+      "total_net_weight": "1,380.00",
+      "total_gross_weight": "1,670.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260412",
+      "document_date": "3 December 2026",
+      "consignee_name": "Dales Blend Wholesale Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Tilbury, United Kingdom",
+      "vessel_and_voyage": "MV Palk Strait / 066W",
+      "total_quantity": "13,800",
+      "total_packages": "650",
+      "total_gross_weight": "1,670.00"
+    }
+  },
+  "notes": "One error: packing list names a different consignee."
+}

@@ -1,0 +1,58 @@
+{
+  "id": "p13",
+  "style": "classic",
+  "notes": "One error: B/L total quantity short.",
+  "shipment": {
+    "consignee_name": "Kentish Chai Traders Ltd",
+    "consignee_address": "18 Hop Street, Canterbury CT1 2ZZ, United Kingdom",
+    "pod": "London Gateway, United Kingdom",
+    "vessel": "MV Eastern Dawn",
+    "voyage": "201W",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 13200,
+        "per_carton": 24,
+        "net": 1320.0,
+        "gross": 1597.0,
+        "price": 1.8
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 4800,
+        "per_carton": 24,
+        "net": 480.0,
+        "gross": 581.0,
+        "price": 1.95
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOPF grade)",
+        "packs": 3000,
+        "per_carton": 20,
+        "net": 300.0,
+        "gross": 363.0,
+        "price": 1.65
+      }
+    ],
+    "invoice_no": "LLE/2026/0153",
+    "pl_no": "PL/2026/0153",
+    "bl_no": "OSL-CMB-260413",
+    "buyer_ref": "PO-GB-7791",
+    "date": "2 December 2026",
+    "bl_date": "4 December 2026",
+    "container": "1 x 40' HC, MSKU4472781",
+    "seal": "LK558689",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55243",
+      "Tea Board Export Permit No. TB/EX/2026/3445"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "total_quantity",
+      "value": "20,400",
+      "note": "B/L shows 20,400 packs, invoice and packing list show 21,000"
+    }
+  ]
+}

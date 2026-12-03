@@ -1,0 +1,53 @@
+{
+  "packet": "p11",
+  "style": "classic",
+  "expected_flags": [
+    {
+      "field": "document_date",
+      "status": "mismatch",
+      "document": "bill_of_lading",
+      "note": "B/L date 27 Nov is before invoice and packing list date 30 Nov"
+    }
+  ],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0151",
+      "document_date": "30 November 2026",
+      "consignee_name": "Fenland Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Silver Monsoon / 119E",
+      "total_quantity": "12,000",
+      "total_packages": "500",
+      "total_net_weight": "1,200.00",
+      "total_gross_weight": "1,452.00",
+      "total_value": "22,200.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0151",
+      "document_date": "30 November 2026",
+      "consignee_name": "Fenland Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Silver Monsoon / 119E",
+      "total_quantity": "12,000",
+      "total_packages": "500",
+      "total_net_weight": "1,200.00",
+      "total_gross_weight": "1,452.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260411",
+      "document_date": "27 November 2026",
+      "consignee_name": "Fenland Tea Importers Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Silver Monsoon / 119E",
+      "total_quantity": "12,000",
+      "total_packages": "500",
+      "total_gross_weight": "1,452.00"
+    }
+  },
+  "notes": "One error: B/L issue date is earlier than the invoice date."
+}

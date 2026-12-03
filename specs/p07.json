@@ -1,0 +1,50 @@
+{
+  "id": "p07",
+  "style": "classic",
+  "notes": "Clean packet. Three lots, classic style, London Gateway.",
+  "shipment": {
+    "consignee_name": "Harbourside Tea Merchants Ltd",
+    "consignee_address": "3 Dock Street, Hull HU1 2ZZ, United Kingdom",
+    "pod": "London Gateway, United Kingdom",
+    "vessel": "MV Lotus Bay",
+    "voyage": "027E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 6000,
+        "per_carton": 20,
+        "net": 600.0,
+        "gross": 726.0,
+        "price": 1.75
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 7200,
+        "per_carton": 24,
+        "net": 720.0,
+        "gross": 871.0,
+        "price": 1.85
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (OP grade)",
+        "packs": 4800,
+        "per_carton": 24,
+        "net": 480.0,
+        "gross": 581.0,
+        "price": 2.05
+      }
+    ],
+    "invoice_no": "LLE/2026/0147",
+    "pl_no": "PL/2026/0147",
+    "bl_no": "OSL-CMB-260407",
+    "buyer_ref": "PO-GB-7749",
+    "date": "25 November 2026",
+    "bl_date": "28 November 2026",
+    "container": "1 x 40' HC, MSKU4471959",
+    "seal": "LK558371",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55177",
+      "Tea Board Export Permit No. TB/EX/2026/3415"
+    ]
+  }
+}

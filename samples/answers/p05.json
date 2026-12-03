@@ -1,0 +1,48 @@
+{
+  "packet": "p05",
+  "style": "compact",
+  "expected_flags": [],
+  "harmless_variants": [],
+  "degraded": {
+    "bill_of_lading": "blur"
+  },
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0142",
+      "document_date": "20 November 2026",
+      "consignee_name": "Albion Leaf Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Southampton, United Kingdom",
+      "vessel_and_voyage": "MV Blue Meridian / 044E",
+      "total_quantity": "18,000",
+      "total_packages": "750",
+      "total_net_weight": "1,800.00",
+      "total_gross_weight": "2,175.00",
+      "total_value": "33,000.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0142",
+      "document_date": "20 November 2026",
+      "consignee_name": "Albion Leaf Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Southampton, United Kingdom",
+      "vessel_and_voyage": "MV Blue Meridian / 044E",
+      "total_quantity": "18,000",
+      "total_packages": "750",
+      "total_net_weight": "1,800.00",
+      "total_gross_weight": "2,175.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260412",
+      "document_date": "22 November 2026",
+      "consignee_name": "Albion Leaf Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Southampton, United Kingdom",
+      "vessel_and_voyage": "MV Blue Meridian / 044E",
+      "total_quantity": "18,000",
+      "total_packages": "750",
+      "total_gross_weight": "2,175.00"
+    }
+  },
+  "notes": "Degraded bill of lading (blurred scan). A careful tool should send unclear fields to human review rather than guess."
+}

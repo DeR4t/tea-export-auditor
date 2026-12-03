@@ -1,0 +1,53 @@
+{
+  "packet": "p14",
+  "style": "compact",
+  "expected_flags": [
+    {
+      "field": "vessel_and_voyage",
+      "status": "mismatch",
+      "document": "invoice",
+      "note": "invoice names a different vessel than packing list and B/L"
+    }
+  ],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0154",
+      "document_date": "3 December 2026",
+      "consignee_name": "Lakeland Tea Supply Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Eastern Dawn / 201W",
+      "total_quantity": "9,000",
+      "total_packages": "300",
+      "total_net_weight": "900.00",
+      "total_gross_weight": "1,089.00",
+      "total_value": "18,000.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0154",
+      "document_date": "3 December 2026",
+      "consignee_name": "Lakeland Tea Supply Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Tidewater Grace / 310E",
+      "total_quantity": "9,000",
+      "total_packages": "300",
+      "total_net_weight": "900.00",
+      "total_gross_weight": "1,089.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260414",
+      "document_date": "6 December 2026",
+      "consignee_name": "Lakeland Tea Supply Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Tidewater Grace / 310E",
+      "total_quantity": "9,000",
+      "total_packages": "300",
+      "total_gross_weight": "1,089.00"
+    }
+  },
+  "notes": "One error: invoice shows a different vessel."
+}

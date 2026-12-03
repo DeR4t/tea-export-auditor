@@ -1,0 +1,50 @@
+{
+  "id": "p10",
+  "style": "compact",
+  "notes": "One error: B/L total packages differs.",
+  "shipment": {
+    "consignee_name": "Tyneside Leaf Co Ltd",
+    "consignee_address": "5 Quayside Way, Newcastle NE1 3ZZ, United Kingdom",
+    "pod": "Southampton, United Kingdom",
+    "vessel": "MV Galle Meridian",
+    "voyage": "041E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 7200,
+        "per_carton": 24,
+        "net": 720.0,
+        "gross": 871.0,
+        "price": 2.2
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 7200,
+        "per_carton": 24,
+        "net": 720.0,
+        "gross": 871.0,
+        "price": 2.3
+      }
+    ],
+    "invoice_no": "LLE/2026/0150",
+    "pl_no": "PL/2026/0150",
+    "bl_no": "OSL-CMB-260410",
+    "buyer_ref": "PO-GB-7770",
+    "date": "28 November 2026",
+    "bl_date": "30 November 2026",
+    "container": "1 x 40' HC, MSKU4472370",
+    "seal": "LK558530",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55210",
+      "Tea Board Export Permit No. TB/EX/2026/3430"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "total_packages",
+      "value": "580",
+      "note": "B/L shows 580 cartons, invoice and packing list show 600"
+    }
+  ]
+}

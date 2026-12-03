@@ -1,0 +1,46 @@
+{
+  "packet": "p07",
+  "style": "classic",
+  "expected_flags": [],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0147",
+      "document_date": "25 November 2026",
+      "consignee_name": "Harbourside Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Lotus Bay / 027E",
+      "total_quantity": "18,000",
+      "total_packages": "800",
+      "total_net_weight": "1,800.00",
+      "total_gross_weight": "2,178.00",
+      "total_value": "33,660.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0147",
+      "document_date": "25 November 2026",
+      "consignee_name": "Harbourside Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Lotus Bay / 027E",
+      "total_quantity": "18,000",
+      "total_packages": "800",
+      "total_net_weight": "1,800.00",
+      "total_gross_weight": "2,178.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260407",
+      "document_date": "28 November 2026",
+      "consignee_name": "Harbourside Tea Merchants Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Lotus Bay / 027E",
+      "total_quantity": "18,000",
+      "total_packages": "800",
+      "total_gross_weight": "2,178.00"
+    }
+  },
+  "notes": "Clean packet. Three lots, classic style, London Gateway."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "p11",
+  "style": "classic",
+  "notes": "One error: B/L issue date is earlier than the invoice date.",
+  "shipment": {
+    "consignee_name": "Fenland Tea Importers Ltd",
+    "consignee_address": "31 Mill Road, Cambridge CB1 2ZZ, United Kingdom",
+    "pod": "Felixstowe, United Kingdom",
+    "vessel": "MV Silver Monsoon",
+    "voyage": "119E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 12000,
+        "per_carton": 24,
+        "net": 1200.0,
+        "gross": 1452.0,
+        "price": 1.85
+      }
+    ],
+    "invoice_no": "LLE/2026/0151",
+    "pl_no": "PL/2026/0151",
+    "bl_no": "OSL-CMB-260411",
+    "buyer_ref": "PO-GB-7777",
+    "date": "30 November 2026",
+    "bl_date": "2 December 2026",
+    "container": "1 x 40' HC, MSKU4472507",
+    "seal": "LK558583",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55221",
+      "Tea Board Export Permit No. TB/EX/2026/3435"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "document_date",
+      "value": "27 November 2026",
+      "note": "B/L date 27 Nov is before invoice and packing list date 30 Nov"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "p04",
+  "style": "classic",
+  "notes": "Two seeded errors and one harmless wording variant.",
+  "errors": [
+    {"doc": "packing_list", "field": "total_net_weight", "value": "1,750.00", "note": "packing list net weight is 1,750.00, invoice says 1,800.00"},
+    {"doc": "bill_of_lading", "field": "vessel_and_voyage", "value": "MV Ocean Star / 062E", "note": "voyage digits transposed on B/L"},
+    {"doc": "bill_of_lading", "field": "consignee_name", "value": "Thames Tea Traders Limited", "harmless": true}
+  ]
+}

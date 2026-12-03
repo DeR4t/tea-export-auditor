@@ -1,0 +1,67 @@
+{
+  "packet": "p17",
+  "style": "classic",
+  "expected_flags": [
+    {
+      "field": "total_gross_weight",
+      "status": "mismatch",
+      "document": "bill_of_lading",
+      "note": "B/L gross weight 2,520.00 is the NET weight, gross is 3,049.00"
+    },
+    {
+      "field": "total_packages",
+      "status": "mismatch",
+      "document": "packing_list",
+      "note": "packing list shows 1,065 cartons, invoice shows 1,050"
+    },
+    {
+      "field": "port_of_discharge",
+      "status": "mismatch",
+      "document": "invoice",
+      "note": "invoice discharge port differs from Liverpool"
+    }
+  ],
+  "harmless_variants": [
+    "consignee_name"
+  ],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0157",
+      "document_date": "7 December 2026",
+      "consignee_name": "Peak District Provisions Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Tilbury, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 318E",
+      "total_quantity": "25,200",
+      "total_packages": "1,050",
+      "total_net_weight": "2,520.00",
+      "total_gross_weight": "3,049.00",
+      "total_value": "49,176.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0157",
+      "document_date": "7 December 2026",
+      "consignee_name": "Peak District Provisions Limited",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 318E",
+      "total_quantity": "25,200",
+      "total_packages": "1,065",
+      "total_net_weight": "2,520.00",
+      "total_gross_weight": "3,049.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260417",
+      "document_date": "9 December 2026",
+      "consignee_name": "Peak District Provisions Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 318E",
+      "total_quantity": "25,200",
+      "total_packages": "1,050",
+      "total_gross_weight": "2,520.00"
+    }
+  },
+  "notes": "Three real errors including net weight shown as gross on the B/L, and one harmless variant (Ltd vs Limited)."
+}

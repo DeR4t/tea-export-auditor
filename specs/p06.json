@@ -1,0 +1,34 @@
+{
+  "id": "p06",
+  "style": "compact",
+  "notes": "Clean packet. Single lot, compact style, Tilbury.",
+  "shipment": {
+    "consignee_name": "Pennine Brew Traders Ltd",
+    "consignee_address": "14 Canal Row, Leeds LS1 4ZZ, United Kingdom",
+    "pod": "Tilbury, United Kingdom",
+    "vessel": "MV Kandy Pearl",
+    "voyage": "118E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 9600,
+        "per_carton": 24,
+        "net": 960.0,
+        "gross": 1161.5,
+        "price": 2.1
+      }
+    ],
+    "invoice_no": "LLE/2026/0146",
+    "pl_no": "PL/2026/0146",
+    "bl_no": "OSL-CMB-260406",
+    "buyer_ref": "PO-GB-7742",
+    "date": "24 November 2026",
+    "bl_date": "26 November 2026",
+    "container": "1 x 40' HC, MSKU4471822",
+    "seal": "LK558318",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55166",
+      "Tea Board Export Permit No. TB/EX/2026/3410"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "packet": "p16",
+  "style": "compact",
+  "expected_flags": [
+    {
+      "field": "consignee_name",
+      "status": "needs_review",
+      "document": "bill_of_lading",
+      "note": "one-letter typo in B/L consignee name, a person should decide"
+    },
+    {
+      "field": "total_gross_weight",
+      "status": "mismatch",
+      "document": "packing_list",
+      "note": "packing list gross weight 1,935.00 vs invoice 1,815.00"
+    },
+    {
+      "field": "vessel_and_voyage",
+      "status": "mismatch",
+      "document": "invoice",
+      "note": "voyage digits transposed on invoice"
+    }
+  ],
+  "harmless_variants": [
+    "port_of_discharge"
+  ],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0156",
+      "document_date": "5 December 2026",
+      "consignee_name": "Severn Valley Tea Co Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Cinnamon Star / 271E",
+      "total_quantity": "15,000",
+      "total_packages": "750",
+      "total_net_weight": "1,500.00",
+      "total_gross_weight": "1,815.00",
+      "total_value": "31,000.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0156",
+      "document_date": "5 December 2026",
+      "consignee_name": "Severn Valley Tea Co Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, UK",
+      "vessel_and_voyage": "MV Cinnamon Star / 217E",
+      "total_quantity": "15,000",
+      "total_packages": "750",
+      "total_net_weight": "1,500.00",
+      "total_gross_weight": "1,935.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260416",
+      "document_date": "8 December 2026",
+      "consignee_name": "Severn Valey Tea Co Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Cinnamon Star / 217E",
+      "total_quantity": "15,000",
+      "total_packages": "750",
+      "total_gross_weight": "1,815.00"
+    }
+  },
+  "notes": "Two real mismatches, one name typo that needs review, and one harmless variant (country abbreviation)."
+}

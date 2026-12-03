@@ -1,0 +1,53 @@
+{
+  "packet": "p09",
+  "style": "classic",
+  "expected_flags": [
+    {
+      "field": "port_of_loading",
+      "status": "mismatch",
+      "document": "packing_list",
+      "note": "packing list loading port is Galle, invoice and B/L say Colombo"
+    }
+  ],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0149",
+      "document_date": "26 November 2026",
+      "consignee_name": "Cotswold Cup Trading Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 312E",
+      "total_quantity": "14,400",
+      "total_packages": "600",
+      "total_net_weight": "1,440.00",
+      "total_gross_weight": "1,742.50",
+      "total_value": "27,720.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0149",
+      "document_date": "26 November 2026",
+      "consignee_name": "Cotswold Cup Trading Ltd",
+      "port_of_loading": "Galle, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 312E",
+      "total_quantity": "14,400",
+      "total_packages": "600",
+      "total_net_weight": "1,440.00",
+      "total_gross_weight": "1,742.50"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260409",
+      "document_date": "28 November 2026",
+      "consignee_name": "Cotswold Cup Trading Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Felixstowe, United Kingdom",
+      "vessel_and_voyage": "MV Indus Horizon / 312E",
+      "total_quantity": "14,400",
+      "total_packages": "600",
+      "total_gross_weight": "1,742.50"
+    }
+  },
+  "notes": "One error: packing list port of loading differs."
+}

@@ -1,0 +1,53 @@
+{
+  "packet": "p13",
+  "style": "classic",
+  "expected_flags": [
+    {
+      "field": "total_quantity",
+      "status": "mismatch",
+      "document": "bill_of_lading",
+      "note": "B/L shows 20,400 packs, invoice and packing list show 21,000"
+    }
+  ],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0153",
+      "document_date": "2 December 2026",
+      "consignee_name": "Kentish Chai Traders Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Eastern Dawn / 201W",
+      "total_quantity": "21,000",
+      "total_packages": "900",
+      "total_net_weight": "2,100.00",
+      "total_gross_weight": "2,541.00",
+      "total_value": "38,070.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0153",
+      "document_date": "2 December 2026",
+      "consignee_name": "Kentish Chai Traders Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Eastern Dawn / 201W",
+      "total_quantity": "21,000",
+      "total_packages": "900",
+      "total_net_weight": "2,100.00",
+      "total_gross_weight": "2,541.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260413",
+      "document_date": "4 December 2026",
+      "consignee_name": "Kentish Chai Traders Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "London Gateway, United Kingdom",
+      "vessel_and_voyage": "MV Eastern Dawn / 201W",
+      "total_quantity": "20,400",
+      "total_packages": "900",
+      "total_gross_weight": "2,541.00"
+    }
+  },
+  "notes": "One error: B/L total quantity short."
+}

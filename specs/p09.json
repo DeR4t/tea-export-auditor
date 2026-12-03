@@ -1,0 +1,50 @@
+{
+  "id": "p09",
+  "style": "classic",
+  "notes": "One error: packing list port of loading differs.",
+  "shipment": {
+    "consignee_name": "Cotswold Cup Trading Ltd",
+    "consignee_address": "9 Orchard Lane, Oxford OX1 3ZZ, United Kingdom",
+    "pod": "Felixstowe, United Kingdom",
+    "vessel": "MV Indus Horizon",
+    "voyage": "312E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 10800,
+        "per_carton": 24,
+        "net": 1080.0,
+        "gross": 1307.0,
+        "price": 1.9
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 3600,
+        "per_carton": 24,
+        "net": 360.0,
+        "gross": 435.5,
+        "price": 2.0
+      }
+    ],
+    "invoice_no": "LLE/2026/0149",
+    "pl_no": "PL/2026/0149",
+    "bl_no": "OSL-CMB-260409",
+    "buyer_ref": "PO-GB-7763",
+    "date": "26 November 2026",
+    "bl_date": "28 November 2026",
+    "container": "1 x 40' HC, MSKU4472233",
+    "seal": "LK558477",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55199",
+      "Tea Board Export Permit No. TB/EX/2026/3425"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "packing_list",
+      "field": "port_of_loading",
+      "value": "Galle, Sri Lanka",
+      "note": "packing list loading port is Galle, invoice and B/L say Colombo"
+    }
+  ]
+}

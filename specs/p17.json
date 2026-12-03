@@ -1,0 +1,76 @@
+{
+  "id": "p17",
+  "style": "classic",
+  "notes": "Three real errors including net weight shown as gross on the B/L, and one harmless variant (Ltd vs Limited).",
+  "shipment": {
+    "consignee_name": "Peak District Provisions Ltd",
+    "consignee_address": "11 Hill Top, Sheffield S1 2ZZ, United Kingdom",
+    "pod": "Liverpool, United Kingdom",
+    "vessel": "MV Indus Horizon",
+    "voyage": "318E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 14400,
+        "per_carton": 24,
+        "net": 1440.0,
+        "gross": 1742.5,
+        "price": 1.88
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 7200,
+        "per_carton": 24,
+        "net": 720.0,
+        "gross": 871.0,
+        "price": 1.98
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (OP grade)",
+        "packs": 3600,
+        "per_carton": 24,
+        "net": 360.0,
+        "gross": 435.5,
+        "price": 2.18
+      }
+    ],
+    "invoice_no": "LLE/2026/0157",
+    "pl_no": "PL/2026/0157",
+    "bl_no": "OSL-CMB-260417",
+    "buyer_ref": "PO-GB-7819",
+    "date": "7 December 2026",
+    "bl_date": "9 December 2026",
+    "container": "1 x 40' HC, MSKU4473329",
+    "seal": "LK558901",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55287",
+      "Tea Board Export Permit No. TB/EX/2026/3465"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "total_gross_weight",
+      "value": "2,520.00",
+      "note": "B/L gross weight 2,520.00 is the NET weight, gross is 3,049.00"
+    },
+    {
+      "doc": "packing_list",
+      "field": "total_packages",
+      "value": "1,065",
+      "note": "packing list shows 1,065 cartons, invoice shows 1,050"
+    },
+    {
+      "doc": "invoice",
+      "field": "port_of_discharge",
+      "value": "Tilbury, United Kingdom",
+      "note": "invoice discharge port differs from Liverpool"
+    },
+    {
+      "doc": "packing_list",
+      "field": "consignee_name",
+      "value": "Peak District Provisions Limited",
+      "harmless": true
+    }
+  ]
+}

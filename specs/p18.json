@@ -1,0 +1,53 @@
+{
+  "id": "p18",
+  "style": "compact",
+  "notes": "Packing list is a rotated, slightly blurred scan, plus one real B/L error. A careful tool sends unclear fields to human review and still catches the B/L mismatch.",
+  "shipment": {
+    "consignee_name": "Thistle Lane Tea Ltd",
+    "consignee_address": "4 Harbour View, Aberdeen AB11 5ZZ, United Kingdom",
+    "pod": "Southampton, United Kingdom",
+    "vessel": "MV Lotus Bay",
+    "voyage": "029E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 8400,
+        "per_carton": 24,
+        "net": 840.0,
+        "gross": 1016.5,
+        "price": 2.25
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 3600,
+        "per_carton": 24,
+        "net": 360.0,
+        "gross": 435.5,
+        "price": 2.35
+      }
+    ],
+    "invoice_no": "LLE/2026/0158",
+    "pl_no": "PL/2026/0158",
+    "bl_no": "OSL-CMB-260418",
+    "buyer_ref": "PO-GB-7826",
+    "date": "8 December 2026",
+    "bl_date": "10 December 2026",
+    "container": "1 x 40' HC, MSKU4473466",
+    "seal": "LK558954",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55298",
+      "Tea Board Export Permit No. TB/EX/2026/3470"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "port_of_discharge",
+      "value": "Tilbury, United Kingdom",
+      "note": "B/L discharge port differs from Southampton"
+    }
+  ],
+  "degrade": {
+    "packing_list": "rotate"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "p08",
+  "style": "compact",
+  "notes": "Clean packet. Larger two-lot shipment, compact style, Liverpool.",
+  "shipment": {
+    "consignee_name": "Mersey Leaf Imports Ltd",
+    "consignee_address": "27 Quay Walk, Liverpool L3 4ZZ, United Kingdom",
+    "pod": "Liverpool, United Kingdom",
+    "vessel": "MV Spice Voyager",
+    "voyage": "205W",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 15000,
+        "per_carton": 30,
+        "net": 1500.0,
+        "gross": 1815.0,
+        "price": 1.95
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOPF grade)",
+        "packs": 9000,
+        "per_carton": 30,
+        "net": 900.0,
+        "gross": 1089.0,
+        "price": 1.7
+      }
+    ],
+    "invoice_no": "LLE/2026/0148",
+    "pl_no": "PL/2026/0148",
+    "bl_no": "OSL-CMB-260408",
+    "buyer_ref": "PO-GB-7756",
+    "date": "27 November 2026",
+    "bl_date": "30 November 2026",
+    "container": "1 x 40' HC, MSKU4472096",
+    "seal": "LK558424",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55188",
+      "Tea Board Export Permit No. TB/EX/2026/3420"
+    ]
+  }
+}

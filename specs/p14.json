@@ -1,0 +1,42 @@
+{
+  "id": "p14",
+  "style": "compact",
+  "notes": "One error: invoice shows a different vessel.",
+  "shipment": {
+    "consignee_name": "Lakeland Tea Supply Ltd",
+    "consignee_address": "6 Fell Gate, Kendal LA9 4ZZ, United Kingdom",
+    "pod": "Liverpool, United Kingdom",
+    "vessel": "MV Tidewater Grace",
+    "voyage": "310E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 9000,
+        "per_carton": 30,
+        "net": 900.0,
+        "gross": 1089.0,
+        "price": 2.0
+      }
+    ],
+    "invoice_no": "LLE/2026/0154",
+    "pl_no": "PL/2026/0154",
+    "bl_no": "OSL-CMB-260414",
+    "buyer_ref": "PO-GB-7798",
+    "date": "3 December 2026",
+    "bl_date": "6 December 2026",
+    "container": "1 x 40' HC, MSKU4472918",
+    "seal": "LK558742",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55254",
+      "Tea Board Export Permit No. TB/EX/2026/3450"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "invoice",
+      "field": "vessel_and_voyage",
+      "value": "MV Eastern Dawn / 201W",
+      "note": "invoice names a different vessel than packing list and B/L"
+    }
+  ]
+}

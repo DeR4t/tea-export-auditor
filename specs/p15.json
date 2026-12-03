@@ -1,0 +1,68 @@
+{
+  "id": "p15",
+  "style": "classic",
+  "notes": "Three real errors and one harmless wording variant (Ltd vs Limited).",
+  "shipment": {
+    "consignee_name": "Solent Tea Merchants Ltd",
+    "consignee_address": "40 Pier Road, Portsmouth PO1 2ZZ, United Kingdom",
+    "pod": "Southampton, United Kingdom",
+    "vessel": "MV Sinhagiri",
+    "voyage": "052E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 12000,
+        "per_carton": 24,
+        "net": 1200.0,
+        "gross": 1452.0,
+        "price": 1.9
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 6000,
+        "per_carton": 24,
+        "net": 600.0,
+        "gross": 726.0,
+        "price": 1.95
+      }
+    ],
+    "invoice_no": "LLE/2026/0155",
+    "pl_no": "PL/2026/0155",
+    "bl_no": "OSL-CMB-260415",
+    "buyer_ref": "PO-GB-7805",
+    "date": "4 December 2026",
+    "bl_date": "6 December 2026",
+    "container": "1 x 40' HC, MSKU4473055",
+    "seal": "LK558795",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55265",
+      "Tea Board Export Permit No. TB/EX/2026/3455"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "packing_list",
+      "field": "total_quantity",
+      "value": "17,600",
+      "note": "packing list shows 17,600 packs, invoice shows 18,000"
+    },
+    {
+      "doc": "bill_of_lading",
+      "field": "port_of_discharge",
+      "value": "Felixstowe, United Kingdom",
+      "note": "B/L discharge port differs from Southampton"
+    },
+    {
+      "doc": "invoice",
+      "field": "total_net_weight",
+      "value": "1,750.00",
+      "note": "invoice net weight 1,750.00 vs packing list 1,800.00"
+    },
+    {
+      "doc": "bill_of_lading",
+      "field": "consignee_name",
+      "value": "Solent Tea Merchants Limited",
+      "harmless": true
+    }
+  ]
+}

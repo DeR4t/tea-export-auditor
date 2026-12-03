@@ -1,0 +1,50 @@
+{
+  "id": "p12",
+  "style": "compact",
+  "notes": "One error: packing list names a different consignee.",
+  "shipment": {
+    "consignee_name": "Dales Blend Wholesale Ltd",
+    "consignee_address": "2 Market Yard, York YO1 6ZZ, United Kingdom",
+    "pod": "Tilbury, United Kingdom",
+    "vessel": "MV Palk Strait",
+    "voyage": "066W",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 8400,
+        "per_carton": 24,
+        "net": 840.0,
+        "gross": 1016.5,
+        "price": 2.15
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (OP grade)",
+        "packs": 5400,
+        "per_carton": 18,
+        "net": 540.0,
+        "gross": 653.5,
+        "price": 2.4
+      }
+    ],
+    "invoice_no": "LLE/2026/0152",
+    "pl_no": "PL/2026/0152",
+    "bl_no": "OSL-CMB-260412",
+    "buyer_ref": "PO-GB-7784",
+    "date": "1 December 2026",
+    "bl_date": "3 December 2026",
+    "container": "1 x 40' HC, MSKU4472644",
+    "seal": "LK558636",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55232",
+      "Tea Board Export Permit No. TB/EX/2026/3440"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "packing_list",
+      "field": "consignee_name",
+      "value": "Brookside Tea Merchants Ltd",
+      "note": "packing list consignee is a different company"
+    }
+  ]
+}

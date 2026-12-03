@@ -1,0 +1,7 @@
+{
+  "id": "p05",
+  "style": "compact",
+  "notes": "Degraded bill of lading (blurred scan). A careful tool should send unclear fields to human review rather than guess.",
+  "shipment": {"consignee_name": "Albion Leaf Merchants Ltd", "consignee_address": "21 Kings Yard, Bristol BS1 6QA, United Kingdom", "pod": "Southampton, United Kingdom", "vessel": "MV Blue Meridian", "voyage": "044E"},
+  "degrade": {"bill_of_lading": "blur"}
+}

@@ -1,0 +1,69 @@
+{
+  "id": "p16",
+  "style": "compact",
+  "notes": "Two real mismatches, one name typo that needs review, and one harmless variant (country abbreviation).",
+  "shipment": {
+    "consignee_name": "Severn Valley Tea Co Ltd",
+    "consignee_address": "8 Mill Quay, Gloucester GL1 2ZZ, United Kingdom",
+    "pod": "Felixstowe, United Kingdom",
+    "vessel": "MV Cinnamon Star",
+    "voyage": "217E",
+    "lots": [
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs, HS 0902.30",
+        "packs": 10000,
+        "per_carton": 20,
+        "net": 1000.0,
+        "gross": 1210.0,
+        "price": 2.05
+      },
+      {
+        "desc": "Ceylon Black Tea, plain, 100 g retail packs (BOP grade)",
+        "packs": 5000,
+        "per_carton": 20,
+        "net": 500.0,
+        "gross": 605.0,
+        "price": 2.1
+      }
+    ],
+    "invoice_no": "LLE/2026/0156",
+    "pl_no": "PL/2026/0156",
+    "bl_no": "OSL-CMB-260416",
+    "buyer_ref": "PO-GB-7812",
+    "date": "5 December 2026",
+    "bl_date": "8 December 2026",
+    "container": "1 x 40' HC, MSKU4473192",
+    "seal": "LK558848",
+    "certificates": [
+      "Certificate of Origin No. CO-2026-55276",
+      "Tea Board Export Permit No. TB/EX/2026/3460"
+    ]
+  },
+  "errors": [
+    {
+      "doc": "bill_of_lading",
+      "field": "consignee_name",
+      "value": "Severn Valey Tea Co Ltd",
+      "expected_status": "needs_review",
+      "note": "one-letter typo in B/L consignee name, a person should decide"
+    },
+    {
+      "doc": "packing_list",
+      "field": "total_gross_weight",
+      "value": "1,935.00",
+      "note": "packing list gross weight 1,935.00 vs invoice 1,815.00"
+    },
+    {
+      "doc": "invoice",
+      "field": "vessel_and_voyage",
+      "value": "MV Cinnamon Star / 271E",
+      "note": "voyage digits transposed on invoice"
+    },
+    {
+      "doc": "packing_list",
+      "field": "port_of_discharge",
+      "value": "Felixstowe, UK",
+      "harmless": true
+    }
+  ]
+}

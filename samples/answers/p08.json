@@ -1,0 +1,46 @@
+{
+  "packet": "p08",
+  "style": "compact",
+  "expected_flags": [],
+  "harmless_variants": [],
+  "degraded": {},
+  "truth": {
+    "invoice": {
+      "document_number": "LLE/2026/0148",
+      "document_date": "27 November 2026",
+      "consignee_name": "Mersey Leaf Imports Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Spice Voyager / 205W",
+      "total_quantity": "24,000",
+      "total_packages": "800",
+      "total_net_weight": "2,400.00",
+      "total_gross_weight": "2,904.00",
+      "total_value": "44,550.00"
+    },
+    "packing_list": {
+      "document_number": "PL/2026/0148",
+      "document_date": "27 November 2026",
+      "consignee_name": "Mersey Leaf Imports Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Spice Voyager / 205W",
+      "total_quantity": "24,000",
+      "total_packages": "800",
+      "total_net_weight": "2,400.00",
+      "total_gross_weight": "2,904.00"
+    },
+    "bill_of_lading": {
+      "document_number": "OSL-CMB-260408",
+      "document_date": "30 November 2026",
+      "consignee_name": "Mersey Leaf Imports Ltd",
+      "port_of_loading": "Colombo, Sri Lanka",
+      "port_of_discharge": "Liverpool, United Kingdom",
+      "vessel_and_voyage": "MV Spice Voyager / 205W",
+      "total_quantity": "24,000",
+      "total_packages": "800",
+      "total_gross_weight": "2,904.00"
+    }
+  },
+  "notes": "Clean packet. Larger two-lot shipment, compact style, Liverpool."
+}
