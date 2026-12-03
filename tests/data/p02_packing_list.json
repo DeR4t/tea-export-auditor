@@ -1,0 +1,180 @@
+{
+  "doc_type": "packing_list",
+  "document_number": {
+    "raw_text": "PL/2026/0142",
+    "page": 1,
+    "location_hint": "Packing List No.",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "document_date": {
+    "raw_text": "20 November 2026",
+    "page": 1,
+    "location_hint": "Date",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "exporter_name": {
+    "raw_text": "Lanka Leaf Exports (Pvt) Ltd",
+    "page": 1,
+    "location_hint": "Exporter",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "buyer_name": null,
+  "consignee_name": {
+    "raw_text": "Thames Tea Traders Ltd",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "consignee_address": {
+    "raw_text": "12 Wharf Lane, London E14 9XX\nUnited Kingdom",
+    "page": 1,
+    "location_hint": "Consignee",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "notify_party": null,
+  "incoterm": null,
+  "port_of_loading": {
+    "raw_text": "Colombo, Sri Lanka",
+    "page": 1,
+    "location_hint": "Port of Loading",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "port_of_discharge": {
+    "raw_text": "Felixstowe, United Kingdom",
+    "page": 1,
+    "location_hint": "Port of Discharge",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "vessel_and_voyage": {
+    "raw_text": "MV Ocean Star / 026E",
+    "page": 1,
+    "location_hint": "Vessel / Voyage",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_quantity": {
+    "raw_text": "17,800",
+    "page": 1,
+    "location_hint": "Total packs",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_packages": {
+    "raw_text": "750 cartons",
+    "page": 1,
+    "location_hint": "Total packages",
+    "basis": null,
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_net_weight": {
+    "raw_text": "1,800.00",
+    "page": 1,
+    "location_hint": "Net wt (kg)",
+    "basis": "net",
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_gross_weight": {
+    "raw_text": "2,175.00",
+    "page": 1,
+    "location_hint": "Gross wt (kg)",
+    "basis": "gross",
+    "confidence": 1.0,
+    "legible": true
+  },
+  "total_value": null,
+  "referenced_certificates": [],
+  "line_items": [
+    {
+      "description": {
+        "raw_text": "Ceylon Black Tea, plain, 100 g retail\npacks, HS 0902.30",
+        "page": 1,
+        "location_hint": "Carton Nos. 1 - 500",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "quantity": {
+        "raw_text": "12,000",
+        "page": 1,
+        "location_hint": "Carton Nos. 1 - 500",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit": null,
+      "net_weight": {
+        "raw_text": "1,200.00",
+        "page": 1,
+        "location_hint": "Carton Nos. 1 - 500",
+        "basis": "net",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "gross_weight": {
+        "raw_text": "1,450.00",
+        "page": 1,
+        "location_hint": "Carton Nos. 1 - 500",
+        "basis": "gross",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit_price": null,
+      "line_total": null
+    },
+    {
+      "description": {
+        "raw_text": "Ceylon Black Tea, plain, 100 g retail\npacks (second lot, BOP grade)",
+        "page": 1,
+        "location_hint": "Carton Nos. 501 - 750",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "quantity": {
+        "raw_text": "5,800",
+        "page": 1,
+        "location_hint": "Carton Nos. 501 - 750",
+        "basis": null,
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit": null,
+      "net_weight": {
+        "raw_text": "600.00",
+        "page": 1,
+        "location_hint": "Carton Nos. 501 - 750",
+        "basis": "net",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "gross_weight": {
+        "raw_text": "725.00",
+        "page": 1,
+        "location_hint": "Carton Nos. 501 - 750",
+        "basis": "gross",
+        "confidence": 1.0,
+        "legible": true
+      },
+      "unit_price": null,
+      "line_total": null
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "product": "Plain Ceylon black tea, 100 g retail packs",
+  "route": "Sri Lanka to Great Britain, by sea",
+  "as_of": "2026-12-01",
+  "status": "DRAFT - not reviewed by the Sri Lanka Tea Board or a customs agent. Export side only; Great Britain import requirements not yet added.",
+  "items": [
+    {
+      "id": "exporter_registration",
+      "name": "Exporter registration with the Sri Lanka Tea Board",
+      "kind": "company_level",
+      "aliases": [],
+      "required": "yes",
+      "source": "Sri Lanka Tea Board, Tea Export Division page (https://srilankateaboard.lk/sri-lanka-tea-board/divisions-and-units/tea-export-division/)",
+      "note": "Held by the company, not normally cited on shipping documents. Confirm it is current."
+    },
+    {
+      "id": "packer_registration",
+      "name": "Packer registration",
+      "kind": "company_level",
+      "aliases": [],
+      "required": "yes",
+      "source": "Sri Lanka Tea Board, Tea Export Division page; UNESCAP 2011 tea export case study",
+      "note": "Held by the packer, not normally cited on shipping documents. Confirm it is current."
+    },
+    {
+      "id": "export_declaration",
+      "name": "Customs export declaration (CUSDEC via ASYCUDA) with Tea Board inspection",
+      "kind": "per_shipment_document",
+      "aliases": ["cusdec", "export declaration", "customs declaration", "asycuda"],
+      "required": "yes",
+      "source": "Sri Lanka Tea Board, Tea Export Division page; Export Development Board export procedure PDF (undated)",
+      "note": "Procedure details to be confirmed with a customs agent."
+    },
+    {
+      "id": "tea_export_permit",
+      "name": "Tea Board export permit / blend sheet",
+      "kind": "per_shipment_document",
+      "aliases": ["tea export permit", "export permit", "blend sheet"],
+      "required": "yes",
+      "source": "Sri Lanka Tea Board, Tea Export Division page; UNESCAP 2011 tea export case study",
+      "note": "Official document name to be confirmed."
+    },
+    {
+      "id": "quality_certificate",
+      "name": "Quality certificate per shipment",
+      "kind": "per_shipment_document",
+      "aliases": ["quality certificate", "certificate of quality"],
+      "required": "yes",
+      "source": "Sri Lanka Tea Board, Tea Export Division page; UNESCAP 2011 tea export case study",
+      "note": "Issuer and exact name to be confirmed."
+    },
+    {
+      "id": "certificate_of_origin",
+      "name": "Certificate of origin",
+      "kind": "per_shipment_document",
+      "aliases": ["certificate of origin"],
+      "required": "to_confirm",
+      "source": "Common export document; Great Britain requirement not established",
+      "note": "Great Britain requirement not confirmed."
+    }
+  ]
+}

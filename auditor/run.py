@@ -8,8 +8,18 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from auditor.checklist import check_checklist, format_checklist_report, load_checklist
 from auditor.compare import compare_packet
+from auditor.quality import annotate_findings, assess_pdf, poor_documents
 from auditor.extract import CACHE_DIR, PROJECT_ROOT, extract_document
+from auditor.review import (
+    DECISIONS,
+    build_review_queue,
+    format_review_queue,
+    load_review,
+    resolve_item,
+    save_review,
+)
 
 SAMPLES_DIR = PROJECT_ROOT / "samples"
 
@@ -144,6 +154,71 @@ def compare_and_save(folder_prefix: str) -> tuple[str, list[dict[str, Any]], Pat
     return prefix, findings, out_path
 
 
+def checklist_and_save(folder_prefix: str) -> tuple[str, list[dict[str, Any]], Path]:
+    """Check a packet against the dated checklist and save to cache/<prefix>_checklist.json."""
+    prefix, extractions = load_packet_extractions(folder_prefix)
+    findings = check_checklist(extractions)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = CACHE_DIR / f"{prefix}_checklist.json"
+    out_path.write_text(
+        json.dumps(findings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return prefix, findings, out_path
+
+
+def assess_packet_quality(folder_prefix: str) -> dict[str, dict[str, Any]]:
+    """Check each source PDF of a packet for blurry scans. Empty if only cached extractions exist."""
+    search_dir, prefix = _resolve_prefix(folder_prefix)
+    if not search_dir.is_dir():
+        return {}
+    return {
+        path.stem: assess_pdf(path)
+        for path in sorted(search_dir.iterdir(), key=_doc_sort_key)
+        if path.is_file() and path.suffix.lower() == ".pdf" and path.name.startswith(prefix)
+    }
+
+
+def format_quality_report(quality: dict[str, dict[str, Any]]) -> str:
+    flagged = {k: q for k, q in quality.items() if q["status"] in ("poor_scan", "unchecked")}
+    if not flagged:
+        return ""
+    lines = ["Scan quality:"]
+    for key, q in flagged.items():
+        lines.append(f"  - [{q['status'].upper()}] {key}: {q['detail']}")
+    return "\n".join(lines)
+
+
+def audit_packet(folder_prefix: str) -> str:
+    """Run compare, checklist and the review queue together and return one report."""
+    prefix, extractions = load_packet_extractions(folder_prefix)
+    quality = assess_packet_quality(folder_prefix)
+    findings = annotate_findings(compare_packet(extractions), quality)
+    checklist = load_checklist()
+    checklist_findings = check_checklist(extractions, checklist)
+    queue = build_review_queue(extractions, findings, checklist_findings, load_review(prefix), quality)
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / f"{prefix}_findings.json").write_text(
+        json.dumps(findings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (CACHE_DIR / f"{prefix}_checklist.json").write_text(
+        json.dumps(checklist_findings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (CACHE_DIR / f"{prefix}_quality.json").write_text(
+        json.dumps(quality, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    save_review(prefix, queue)
+
+    sections = [format_quality_report(quality)] if poor_documents(quality) or any(
+        q["status"] == "unchecked" for q in quality.values()
+    ) else []
+    return "\n\n".join(sections + [
+        format_findings_report(prefix, findings),
+        format_checklist_report(prefix, checklist_findings, checklist),
+        format_review_queue(prefix, queue, pending_only=True),
+    ])
+
+
 def format_findings_report(packet_name: str, findings: list[dict[str, Any]]) -> str:
     """Format comparison findings with mismatches first, then needs_review, then ok count."""
     mismatches = [f for f in findings if f.get("status") == "mismatch"]
@@ -233,6 +308,26 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="+",
         help="Filename prefix of the packet (e.g. p01).",
     )
+
+    checklist_parser = subparsers.add_parser(
+        "checklist", help="Check packets against the dated draft checklist."
+    )
+    checklist_parser.add_argument("folder_prefix", nargs="+", help="Packet prefix (e.g. p01).")
+
+    audit_parser = subparsers.add_parser(
+        "audit", help="Run compare, checklist and the review queue in one report."
+    )
+    audit_parser.add_argument("folder_prefix", nargs="+", help="Packet prefix (e.g. p01).")
+
+    review_parser = subparsers.add_parser("review", help="List a packet's review queue.")
+    review_parser.add_argument("folder_prefix", help="Packet prefix (e.g. p02).")
+    review_parser.add_argument("--all", action="store_true", help="Include resolved items.")
+
+    resolve_parser = subparsers.add_parser("resolve", help="Record a reviewer decision.")
+    resolve_parser.add_argument("folder_prefix", help="Packet prefix (e.g. p02).")
+    resolve_parser.add_argument("item_id", help="Review item id.")
+    resolve_parser.add_argument("decision", choices=DECISIONS)
+    resolve_parser.add_argument("note", nargs="?", default="", help="Optional reviewer note.")
     return parser
 
 
@@ -256,6 +351,40 @@ def main(argv: list[str] | None = None) -> int:
             packet_name, findings, out_path = compare_and_save(prefix)
             print(format_findings_report(packet_name, findings))
             print(f"Saved findings to {out_path}")
+        return 0
+
+    if args.command == "checklist":
+        checklist = load_checklist()
+        for idx, prefix in enumerate(args.folder_prefix):
+            if idx > 0:
+                print()
+            packet_name, findings, out_path = checklist_and_save(prefix)
+            print(format_checklist_report(packet_name, findings, checklist))
+            print(f"Saved checklist findings to {out_path}")
+        return 0
+
+    if args.command == "audit":
+        for idx, prefix in enumerate(args.folder_prefix):
+            if idx > 0:
+                print("\n" + "=" * 60 + "\n")
+            print(audit_packet(prefix))
+        return 0
+
+    if args.command == "review":
+        queue = load_review(args.folder_prefix)
+        if not queue:
+            print(f"No review queue for {args.folder_prefix}. Run 'audit {args.folder_prefix}' first.")
+            return 1
+        print(format_review_queue(args.folder_prefix, queue, pending_only=not args.all))
+        return 0
+
+    if args.command == "resolve":
+        try:
+            item = resolve_item(args.folder_prefix, args.item_id, args.decision, args.note)
+        except (KeyError, ValueError) as exc:
+            print(f"Error: {exc}")
+            return 1
+        print(f"Item {item['id']} marked {item['status']}.")
         return 0
 
     parser.print_help()
